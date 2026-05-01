@@ -1,0 +1,254 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ============================================================
+   Design tokens
+   - Dark-first SaaS palette inspired by Linear / Vercel / ChatGPT.
+   - Colors are HSL so shadcn / tailwind utilities can tint them.
+   ============================================================ */
+
+@layer base {
+  :root {
+    /* Light mode (kept available, but the app defaults to dark). */
+    /* Off-white surfaces to reduce glare */
+    --background: 210 25% 98%;
+    --foreground: 222 47% 11%;
+
+    --card: 210 25% 99%;
+    --card-foreground: 222 47% 11%;
+
+    --popover: 210 25% 99%;
+    --popover-foreground: 222 47% 11%;
+
+    /* Slightly calmer primary in light mode */
+    --primary: 217 85% 56%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 210 22% 96%;
+    --secondary-foreground: 222 47% 11%;
+
+    --muted: 210 22% 96%;
+    --muted-foreground: 217 11% 45%;
+
+    --accent: 217 85% 56%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 100%;
+
+    --success: 142 71% 45%;            /* #22C55E */
+    --success-foreground: 0 0% 100%;
+
+    --warning: 48 96% 53%;             /* #FACC15 */
+    --warning-foreground: 222 47% 11%;
+
+    --border: 214 20% 88%;
+    --input: 214 20% 88%;
+    --ring: 217 85% 56%;
+
+    --radius: 0.875rem;                /* 14px — cards */
+
+    --sidebar-background: 210 25% 97%;
+    --sidebar-foreground: 222 47% 11%;
+    --sidebar-primary: 217 85% 56%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 210 22% 95%;
+    --sidebar-accent-foreground: 222 47% 11%;
+    --sidebar-border: 214 20% 88%;
+    --sidebar-ring: 217 85% 56%;
+
+    --gradient-primary: linear-gradient(135deg, hsl(217 85% 56%), hsl(221 78% 52%));
+    --gradient-hero: linear-gradient(180deg, hsl(217 85% 56% / 0.05), transparent 60%);
+  }
+
+  .dark {
+    /* Dark-first palette */
+    --background: 218 49% 8%;          /* #0B1220 */
+    --foreground: 220 13% 91%;         /* #E5E7EB */
+
+    --card: 221 39% 11%;               /* #111827 */
+    --card-foreground: 220 13% 91%;
+
+    --popover: 221 39% 11%;
+    --popover-foreground: 220 13% 91%;
+
+    --primary: 217 91% 60%;            /* #3B82F6 */
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 214 51% 12%;          /* #0F1C2E */
+    --secondary-foreground: 220 13% 91%;
+
+    --muted: 217 33% 14%;
+    --muted-foreground: 217 11% 65%;   /* #9CA3AF */
+
+    --accent: 214 51% 14%;
+    --accent-foreground: 220 13% 91%;
+
+    --destructive: 0 72% 56%;
+    --destructive-foreground: 0 0% 100%;
+
+    --success: 142 71% 45%;
+    --success-foreground: 0 0% 100%;
+
+    --warning: 48 96% 53%;
+    --warning-foreground: 222 47% 11%;
+
+    --border: 217 33% 17%;             /* #1F2937 */
+    --input: 217 33% 17%;
+    --ring: 217 91% 60%;
+
+    --sidebar-background: 218 49% 7%;
+    --sidebar-foreground: 220 13% 91%;
+    --sidebar-primary: 217 91% 60%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 217 33% 13%;
+    --sidebar-accent-foreground: 220 13% 91%;
+    --sidebar-border: 217 33% 15%;
+    --sidebar-ring: 217 91% 60%;
+
+    --gradient-primary: linear-gradient(135deg, hsl(217 91% 60%), hsl(221 83% 53%));
+    --gradient-hero:
+      radial-gradient(60% 50% at 50% 0%, hsl(217 91% 60% / 0.10), transparent 70%);
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    color-scheme: dark light;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: "Inter", "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11", "ss01";
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: "Plus Jakarta Sans", "Inter", system-ui, sans-serif;
+    letter-spacing: -0.015em;
+  }
+
+  ::selection {
+    background: hsl(var(--primary) / 0.25);
+    color: hsl(var(--foreground));
+  }
+
+  /* Subtle scrollbar so content stays the focus */
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: hsl(var(--border));
+    border-radius: 9999px;
+    border: 2px solid transparent;
+    background-clip: padding-box;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: hsl(var(--muted-foreground) / 0.5);
+    background-clip: padding-box;
+  }
+}
+
+@layer utilities {
+  .font-mono {
+    font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  }
+
+  .text-gradient {
+    @apply bg-clip-text text-transparent;
+    background-image: linear-gradient(180deg, hsl(var(--foreground)), hsl(var(--muted-foreground)));
+  }
+
+  .text-gradient-primary {
+    @apply bg-clip-text text-transparent;
+    background-image: var(--gradient-primary);
+  }
+
+  .bg-gradient-primary {
+    background-image: var(--gradient-primary);
+  }
+
+  .bg-gradient-hero {
+    background-image: var(--gradient-hero);
+  }
+
+  /* Premium translucent surface used on top-app bars / nav */
+  .glass {
+    background: hsl(var(--background) / 0.7);
+    backdrop-filter: saturate(140%) blur(12px);
+    -webkit-backdrop-filter: saturate(140%) blur(12px);
+    border-bottom: 1px solid hsl(var(--border));
+  }
+
+  /* Card surface — soft elevated */
+  .surface,
+  .glass-card {
+    @apply bg-card;
+    border: 1px solid hsl(var(--border));
+    border-radius: var(--radius);
+    box-shadow: 0 1px 0 hsl(0 0% 100% / 0.02) inset, 0 8px 24px -16px hsl(0 0% 0% / 0.6);
+  }
+
+  /* Hairline divider */
+  .divider {
+    height: 1px;
+    background: hsl(var(--border));
+  }
+
+  /* Soft focus ring used by custom focusable surfaces */
+  .focus-ring {
+    @apply focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-0;
+  }
+
+  /* Glow used sparingly on primary CTAs */
+  .glow-primary {
+    box-shadow: 0 0 0 1px hsl(var(--primary) / 0.35), 0 8px 30px -8px hsl(var(--primary) / 0.45);
+  }
+
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+
+  /* Subtle background grid for hero sections */
+  .bg-dot-grid {
+    background-image: radial-gradient(hsl(var(--border)) 1px, transparent 1px);
+    background-size: 22px 22px;
+    background-position: -1px -1px;
+    mask-image: radial-gradient(ellipse at center, black 30%, transparent 75%);
+    -webkit-mask-image: radial-gradient(ellipse at center, black 30%, transparent 75%);
+  }
+
+  /* Animated typing dot for chat */
+  @keyframes typing-dot {
+    0%, 60%, 100% { opacity: 0.25; transform: translateY(0); }
+    30% { opacity: 1; transform: translateY(-2px); }
+  }
+  .animate-typing-dot {
+    animation: typing-dot 1.2s infinite ease-in-out;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
